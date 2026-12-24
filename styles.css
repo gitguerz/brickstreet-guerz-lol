@@ -161,3 +161,55 @@ h3 { font-family: var(--body); font-weight: 700; letter-spacing: 0; } /* card he
 /* ===== Brickstreet heading weight ===== */
 h1, h2 { font-weight: 700; } /* Zilla Slab comes in weights, so headings use its bold */
 .logo { font-weight: 700; } /* bold name in the header */
+
+/* ===== Brickstreet's own look: brick walls, subway tile and gold window lettering ===== */
+.brick { --brick: #8E2E22; --mortar: #6E2219; --tile: #FBFBF8; --grout: #E2E1DB; --mustard: #E3A72F; --butcher: #EAD5C3; --deco: 'Limelight', 'Zilla Slab', serif; background-color: var(--tile); background-image: linear-gradient(var(--grout) 1px, transparent 1px), linear-gradient(90deg, var(--grout) 1px, transparent 1px); background-size: 48px 24px; } /* white subway tile with thin grout lines */
+.brick .site-header, .brick .visit { background-color: #2A1712; } /* dark wood-brown bands */
+.brick h1, .brick h2, .brick .logo { font-family: var(--deco); font-weight: 400; letter-spacing: 0.01em; } /* art deco lettering, like gold leaf on an old deli window */
+.brick .hero h1 { font-size: clamp(2.8rem, 6.4vw, 5rem); line-height: 1.05; color: #F7E3B0; text-shadow: 0 2px 0 #8A5A12; } /* gold-leaf headline with a painted edge */
+.brick h2 { color: var(--brick); } /* brick-red headings on the tile */
+.brick .visit h2 { color: #F7E3B0; } /* gold on the dark band */
+.brick .eyebrow { text-transform: none; letter-spacing: 0; font-size: 1rem; color: var(--brick); } /* plain small label */
+.brick .eyebrow-light { color: var(--mustard); } /* mustard on dark */
+.brick .fact-label { text-transform: none; letter-spacing: 0; font-size: 0.9rem; color: var(--brick); } /* plain labels */
+.brick .flag-stripe { height: 6px; background: var(--mustard); } /* one mustard line under the header */
+
+/* The menu hangs on a brick wall, printed on butcher paper */
+.brick .prices { background-color: var(--brick); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cg fill='none' stroke='%236E2219' stroke-width='3'%3E%3Cpath d='M0 1.5H64M0 33.5H64M1.5 0V32M33.5 32V64'/%3E%3C/g%3E%3C/svg%3E"); background-size: 64px 64px; } /* running-bond brick: a small drawn tile where every other row is shifted half a brick */
+.brick .prices-text { padding: 40px; background: var(--butcher); color: #2A1712; transform: rotate(-1deg); box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35); border-radius: 2px; } /* a sheet of butcher paper taped up */
+.brick .prices-text::before { content: ""; position: absolute; top: -12px; left: 50%; width: 110px; height: 28px; margin-left: -55px; background: rgba(255, 245, 210, 0.75); transform: rotate(2deg); } /* a strip of tape holding it up */
+.brick .prices-text { position: relative; } /* lets the tape sit on the paper's top edge */
+.brick .prices h2 { color: var(--brick); } /* brick-red heading on the paper */
+.brick .prices .eyebrow-light { color: #7A4A14; } /* darker mustard that reads on the paper */
+.brick .price-list li { border-bottom: 1px solid rgba(42, 23, 18, 0.25); } /* thin pencil line between items */
+.brick .price-list .name { font-family: var(--deco); font-weight: 400; font-size: 1.4rem; color: #2A1712; } /* item names in the deco face */
+.brick .svc-desc, .brick .price-note { color: #5A3E33; } /* brown description text */
+.brick .cut-img { border-radius: 2px; border: 10px solid #fff; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.4); transform: rotate(1.5deg); } /* a photo print pinned beside the menu */
+
+/* Quiet white panels on the tile */
+.brick .service-card, .brick .fact, .brick .steps li, .brick .review { border: 1px solid var(--grout); background: #fff; box-shadow: none; border-radius: 4px; } /* plain white panels */
+.brick .service-card:hover { transform: none; } /* no hover lift */
+.brick .service-card { border-top: 5px solid var(--brick); } /* brick-red top edge */
+.brick .btn-primary { background: var(--brick); box-shadow: none; } /* brick-red button */
+.brick .btn-primary:hover { background: var(--mortar); } /* darker on hover */
+.brick .site-header .btn-primary { background: var(--mustard); color: #2A1712; } /* mustard call button on the dark header */
+.brick .steps li::before { background: var(--brick); } /* brick number disc */
+.brick .review::before { color: #C98A0E; } /* mustard stars */
+.brick .reviews { background: transparent; } /* reviews sit on the tile */
+.brick .link-row { display: flex; flex-wrap: wrap; column-gap: 28px; margin-top: 28px; } /* review links side by side */
+.brick .link-row .text-link { margin-top: 0; color: var(--brick); } /* the row holds the space above */
+.brick .logo span { color: var(--mustard); } /* mustard line under the name */
+.brick .hours-table { background: rgba(255, 255, 255, 0.06); } /* hours card a shade lighter */
+
+/* ===== Phone action bar ===== */
+.action-bar { display: none; } /* hidden on bigger screens */
+@media (max-width: 640px) {
+  .brick .action-bar { display: grid; grid-template-columns: 1.5fr 1fr; position: fixed; left: 0; right: 0; bottom: 0; z-index: 15; } /* two buttons along the bottom */
+  .brick .action-bar a { padding: 16px 8px; text-align: center; font-weight: 700; text-decoration: none; color: #2A1712; background: var(--mustard); } /* mustard Directions button */
+  .brick .action-bar .action-main { background: var(--brick); color: #fff; } /* brick-red Call button */
+  .brick { padding-bottom: 56px; } /* room so the bar never covers the footer */
+  .brick .hero .btn-row { display: none; } /* the bottom bar already has both buttons */
+  .brick .prices-text { padding: 32px 20px; transform: none; } /* straight paper on phones */
+  .brick .cut-img { transform: none; } /* straight photo on phones */
+}
+@media (max-width: 420px) { .brick .rating { font-size: 0.85rem; padding: 7px 14px; } } /* keeps the rating pill on one line on small phones */
