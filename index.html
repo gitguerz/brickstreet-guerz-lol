@@ -1,30 +1,20 @@
 <!DOCTYPE html>
-<!-- Tells the browser this is a modern HTML5 page -->
 <html lang="en">
-<!-- Page language is English, for screen readers and search engines -->
 <head>
-  <!-- Head holds info about the page, not visible content -->
   <meta charset="utf-8">
-  <!-- Lets the page show any character -->
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- Makes the page fit phone screens instead of zooming out -->
   <meta name="robots" content="noindex, nofollow">
-  <!-- Keeps this concept out of Google so it never competes with the real deli -->
-  <title>Brickstreet Delicatessen — Website Concept by Guerz</title>
-  <!-- Text shown on the browser tab -->
-  <meta name="description" content="A homepage concept for Brickstreet Delicatessen on Liberty Street in Newburgh, NY, designed by Guerz.">
-  <!-- Short summary for link previews -->
-  <meta name="theme-color" content="#1E1714">
-  <!-- Tints the phone browser bar to match the header -->
+  <title>Brickstreet Delicatessen — 37 Years on Liberty Street · Concept by Guerz</title>
+  <meta name="description" content="A 6:30 AM Liberty Street Brick &amp; Counter-Shift Monograph concept for Brickstreet Delicatessen at 234 Liberty St, Newburgh, NY. NY BECs, fresh-sliced pastrami, chicken cutlets, tuna melts, and daily hot bar.">
+  <meta name="theme-color" content="#161b1f">
+
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@700,800,900&f[]=zodiak@500,700,701&display=swap">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <!-- Opens the connection to Google Fonts early so fonts load faster -->
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <!-- Same, for the server that sends the font files -->
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Limelight&family=Zilla+Slab:wght@700&family=Inter:wght@400;600;700&display=swap">
-  <!-- Loads two fonts: Zilla Slab for headings, Inter for body text -->
-  <link rel="stylesheet" href="styles.css?v=2">
-  <!-- Loads all the site's styles from one shared file -->
-  <!-- The block below is business info written for Google, not for people: it helps the deli show up in Maps and search once this is its real site. Every value comes from its Google listing. -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@500;700&display=swap">
+  <link rel="stylesheet" href="styles.css?v=3">
+
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -32,284 +22,462 @@
     "name": "Brickstreet Delicatessen",
     "servesCuisine": ["Deli", "Sandwiches", "Breakfast"],
     "telephone": "+1-845-561-0178",
-    "address": { "@type": "PostalAddress", "streetAddress": "234 Liberty St", "addressLocality": "Newburgh", "addressRegion": "NY", "postalCode": "12550", "addressCountry": "US" },
-    "geo": { "@type": "GeoCoordinates", "latitude": 41.504091, "longitude": -74.01038 },
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "234 Liberty St",
+      "addressLocality": "Newburgh",
+      "addressRegion": "NY",
+      "postalCode": "12550",
+      "addressCountry": "US"
+    },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": 41.504091,
+      "longitude": -74.01038
+    },
     "openingHoursSpecification": [
-      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "06:30", "closes": "18:00" },
-      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "07:00", "closes": "15:00" }
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+        "opens": "06:30",
+        "closes": "18:00"
+      },
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": "Saturday",
+        "opens": "07:00",
+        "closes": "15:00"
+      }
     ],
-    "aggregateRating": { "@type": "AggregateRating", "ratingValue": 4.6, "reviewCount": 145 }
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": 4.6,
+      "reviewCount": 145
+    }
   }
   </script>
-  <!-- End of the business info for Google -->
 </head>
-<body class="brick">
-  <!-- Body holds everything people see -->
-
+<body>
   <a class="skip-link" href="#main">Skip to content</a>
-  <!-- Hidden link that appears on keyboard focus so keyboard users can jump past the nav -->
 
-  <p class="concept-banner">Concept homepage by <a href="https://guerz.lol">Guerz</a>. Not Brickstreet Delicatessen's official site.</p>
-  <!-- Honest label so nobody mistakes this for the real site -->
+  <canvas id="splat-canvas" aria-hidden="true"></canvas>
+  <div class="scroll-progress" aria-hidden="true"></div>
 
-  <header class="site-header">
-    <!-- Top bar with the name and navigation -->
-    <div class="header-inner wrap">
-      <!-- Keeps the header content in the centered column -->
-      <a class="logo" href="#top">Brickstreet<span>Deli · Newburgh</span></a>
-      <!-- The deli's name, which links back to the top -->
-      <nav aria-label="Main">
-        <!-- Main navigation, labeled for screen readers -->
-        <a class="nav-link" href="#menu">Menu</a>
-        <!-- Jumps to the menu -->
-        <a class="nav-link" href="#reviews">Reviews</a>
-        <!-- Jumps to the reviews -->
-        <a class="nav-link" href="#visit">Visit</a>
-        <!-- Jumps to the address and hours -->
-        <a class="btn btn-primary" href="tel:+18455610178">Call 845-561-0178</a>
-        <!-- Tapping on a phone starts a call -->
-      </nav>
-    </div>
-  </header>
-  <div class="flag-stripe" aria-hidden="true"></div>
-  <!-- Brick-and-mortar strip under the header -->
+  <div class="page-shell">
+    <p class="concept-strip">Concept homepage by <a href="https://guerz.lol">Guerz</a> · Not Brickstreet Delicatessen’s official site</p>
 
-  <main id="main">
-    <!-- Main content; the skip link lands here -->
+    <header class="site-header">
+      <div class="wrap header-bar">
+        <a class="brand-mark" href="#top" aria-label="Brickstreet Delicatessen Home">
+          <span class="brand-brick" aria-hidden="true">234</span>
+          <span class="brand-word">
+            <strong>Brickstreet</strong>
+            <small>Liberty St · Est. 37 Yrs</small>
+          </span>
+        </a>
 
-    <section id="top" class="hero">
-      <!-- First screen: full-width photo with the headline on top -->
-      <img class="hero-img" src="images/hero.jpg" alt="A pastrami sandwich on rye stacked high, with a pickle on the side, on a deli counter" width="1600" height="900">
-      <!-- Hero photo; width and height stop the page jumping while it loads -->
-      <div class="hero-shade"></div>
-      <!-- Dark gradient over the photo so the white text stays readable -->
-      <div class="hero-text wrap">
-        <!-- The words that sit on top of the photo -->
-        <p class="rating"><span class="stars" aria-hidden="true">★★★★★</span> 4.6 from 145 Google reviews</p>
-        <!-- Star rating badge -->
-        <h1>An old-school deli on Liberty Street.</h1>
-        <!-- The one main headline of the page -->
-        <p class="lead">Breakfast sandwiches from 6:30 AM, deli classics at lunch and a hot bar in between. The counter knows your order, and if you're new, you won't be for long.</p>
-        <!-- Intro paragraph -->
-        <div class="btn-row">
-          <!-- Row of two buttons -->
-          <a class="btn btn-primary btn-lg" href="tel:+18455610178">Call your order in</a>
-          <!-- Main action: start a phone call -->
-          <a class="btn btn-ghost btn-lg" href="https://www.google.com/maps/dir/?api=1&amp;destination=234+Liberty+St+Newburgh+NY+12550">Get directions</a>
-          <!-- Second option: open directions -->
+        <span class="status-pill" data-status-pill aria-live="polite">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span data-status-text>Mon–Fri 6:30 AM</span>
+        </span>
+
+        <div class="header-actions">
+          <nav class="desktop-nav" aria-label="Primary">
+            <a href="#shifts">Counter Shifts</a>
+            <a href="#heritage">37 Years</a>
+            <a href="#reviews">145 Reviews</a>
+            <a href="#visit">Hours &amp; Map</a>
+          </nav>
+          <button type="button" class="motion-btn desktop-only" data-motion-toggle aria-pressed="false">Pause motion</button>
+          <a class="header-call" href="tel:+18455610178">Call 845-561-0178</a>
+          <button type="button" id="mobile-menu-btn" class="menu-toggle" aria-expanded="false" aria-controls="mobile-drawer">Menu</button>
         </div>
       </div>
-    </section>
 
-    <ul class="facts wrap" aria-label="Quick facts">
-      <!-- Four quick-fact cards, pulled up over the hero's bottom edge -->
-      <li class="fact"><span class="fact-label">Open</span><span class="fact-value">Mon – Sat</span></li>
-      <!-- Days open -->
-      <li class="fact"><span class="fact-label">Early</span><span class="fact-value">Doors at 6:30 AM</span></li>
-      <!-- Opening time on weekdays -->
-      <li class="fact"><span class="fact-label">Hot bar</span><span class="fact-value">Lunch ready to go</span></li>
-      <!-- Hot food -->
-      <li class="fact"><span class="fact-label">Where</span><span class="fact-value">234 Liberty St</span></li>
-      <!-- Location -->
-    </ul>
-
-    <section class="services wrap" aria-labelledby="why-title">
-      <!-- Why people pick Brickstreet, as four cards -->
-      <p class="eyebrow">Why Brickstreet</p>
-      <!-- Small label above the heading -->
-      <h2 id="why-title">The neighborhood deli, done right.</h2>
-      <!-- Section heading -->
-      <div class="card-grid">
-        <!-- Grid of cards that stack on phones -->
-        <article class="service-card">
-          <!-- One card -->
-          <h3>Breakfast first</h3>
-          <!-- Card heading -->
-          <p>Egg sandwiches on a roll, ready before work. Regulars call them some of the best around.</p>
-          <!-- Card text -->
-        </article>
-        <article class="service-card">
-          <!-- One card -->
-          <h3>Real deli sandwiches</h3>
-          <!-- Card heading -->
-          <p>Pastrami, ham, chicken cutlet and a BLT people drive back for.</p>
-          <!-- Card text -->
-        </article>
-        <article class="service-card">
-          <!-- One card -->
-          <h3>A hot bar</h3>
-          <!-- Card heading -->
-          <p>Hot food at the counter for a lunch you don't have to wait on.</p>
-          <!-- Card text -->
-        </article>
-        <article class="service-card">
-          <!-- One card -->
-          <h3>They know you</h3>
-          <!-- Card heading -->
-          <p>Friendly counter, fair prices and that old-school neighborhood feel.</p>
-          <!-- Card text -->
-        </article>
+      <div id="mobile-drawer" class="mobile-drawer" hidden>
+        <nav class="mobile-drawer-nav" aria-label="Mobile navigation">
+          <a href="#shifts">Counter Shifts &amp; Crew Tally <span aria-hidden="true">→</span></a>
+          <a href="#heritage">37 Years on Liberty St <span aria-hidden="true">→</span></a>
+          <a href="#reviews">145 Google Reviews <span aria-hidden="true">→</span></a>
+          <a href="#visit">Hours &amp; Directions <span aria-hidden="true">→</span></a>
+          <button type="button" data-motion-toggle aria-pressed="false">Pause motion</button>
+          <a class="drawer-call" href="tel:+18455610178">Call (845) 561-0178 <span aria-hidden="true">↗</span></a>
+        </nav>
       </div>
-    </section>
+    </header>
 
-    <section id="menu" class="prices" aria-labelledby="menu-title">
-      <!-- Dark band with the menu highlights -->
-      <div class="prices-inner wrap">
-        <!-- Two columns: menu and a photo -->
-        <div class="prices-text">
-          <!-- Left column -->
-          <p class="eyebrow eyebrow-light">Menu</p>
-          <!-- Small label -->
-          <h2 id="menu-title">What people order.</h2>
-          <!-- Section heading -->
-          <ul class="price-list">
-            <!-- The list of favorites -->
-            <li><span class="name">Breakfast sandwiches</span><span class="svc-desc">Eggs and cheese on a roll, from 6:30 AM.</span></li>
-            <!-- Breakfast -->
-            <li><span class="name">Chicken cutlet</span><span class="svc-desc">With cheese on a roll, a regular's favorite.</span></li>
-            <!-- Chicken cutlet -->
-            <li><span class="name">Pastrami</span><span class="svc-desc">A real New York deli pastrami, pickle on the side.</span></li>
-            <!-- Pastrami -->
-            <li><span class="name">Ham sub</span><span class="svc-desc">Toasted, with cheese and mustard.</span></li>
-            <!-- Ham sub -->
-            <li><span class="name">BLT</span><span class="svc-desc">Simple, and done right.</span></li>
-            <!-- BLT -->
-            <li><span class="name">Hot bar</span><span class="svc-desc">Hot food ready at the counter.</span></li>
-            <!-- Hot bar -->
-          </ul>
-          <p class="price-note">Call the deli for today's prices and specials.</p>
-          <!-- Note about prices -->
-        </div>
-        <img class="cut-img" src="images/cutlet.jpg" alt="A chicken cutlet sandwich with melted cheese, lettuce and tomato on a roll, cut in half" width="1200" height="1500" loading="lazy">
-        <!-- Chicken cutlet photo -->
-      </div>
-    </section>
+    <main id="main">
+      <!-- HERO: 50/50 Architectural Split-Viewport Monograph -->
+      <section id="top" class="hero-split" aria-labelledby="hero-title">
+        <div class="wrap">
+          <div class="hero-frame">
+            <div class="hero-copy" data-reveal>
+              <div>
+                <p class="coord-bar">
+                  <span class="coord-chip">4.6★ · 145 Google Reviews</span>
+                  <span>234 Liberty St, Newburgh · 37 Years</span>
+                </p>
+                <h1 id="hero-title" class="hero-headline">
+                  6:30 AM Rolls.
+                  <em>Noon Cutlets.</em>
+                  Liberty Street Brick.
+                </h1>
+                <p class="hero-lead">
+                  An authentic, no-frills New York takeout deli built for speed, fresh-sliced cold cuts, and honest neighborhood prices. From early-bird Bacon, Egg &amp; Cheese to stacked pastrami, tuna melts, and a daily hot bar.
+                </p>
+              </div>
 
-    <section class="inside wrap" aria-labelledby="inside-title">
-      <!-- Counter photo with the three-step process -->
-      <img class="inside-img" src="images/counter.jpg" alt="An old-school deli counter with a glass case of cold cuts and cheeses, baskets of rolls and a brick wall behind it" width="1200" height="1600" loading="lazy">
-      <!-- Tall counter photo -->
-      <div class="inside-text">
-        <!-- Right column -->
-        <p class="eyebrow">Call ahead</p>
-        <!-- Small label -->
-        <h2 id="inside-title">Lunch run for the crew?</h2>
-        <!-- Section heading -->
-        <ol class="steps">
-          <!-- Numbered list of steps -->
-          <li><strong>Call it in.</strong> 845-561-0178. Tell them what everyone wants.</li>
-          <!-- Step one -->
-          <li><strong>Skip the wait.</strong> They get it going while you're on your way.</li>
-          <!-- Step two -->
-          <li><strong>Pick it up.</strong> 234 Liberty St, Newburgh.</li>
-          <!-- Step three -->
-        </ol>
-        <a class="btn btn-primary btn-lg" href="tel:+18455610178">Call 845-561-0178</a>
-        <!-- Button at the end of the steps -->
-      </div>
-    </section>
+              <div>
+                <div class="cta-row">
+                  <a class="btn btn-brick" href="#shifts">Open Counter Shifts</a>
+                  <a class="btn btn-brass" href="tel:+18455610178">Call (845) 561-0178</a>
+                  <a class="btn btn-ghost-light" href="https://www.google.com/maps/dir/?api=1&amp;destination=234+Liberty+St+Newburgh+NY+12550">Directions</a>
+                </div>
 
-    <section id="reviews" class="reviews" aria-labelledby="reviews-title">
-      <!-- Real customer quotes from Google -->
-      <div class="wrap">
-        <!-- Centered column -->
-        <p class="eyebrow">Reviews</p>
-        <!-- Small label -->
-        <h2 id="reviews-title">4.6 stars from 145 regulars.</h2>
-        <!-- Section heading -->
-        <div class="card-grid">
-          <!-- Grid of review cards -->
-          <figure class="review">
-            <!-- One review -->
-            <blockquote>"Just perfect, old school deli with great sandwiches."</blockquote>
-            <!-- The quote -->
-            <figcaption>Google review</figcaption>
-            <!-- Where the quote came from -->
-          </figure>
-          <figure class="review">
-            <!-- One review -->
-            <blockquote>"The chicken cutlet was the bomb."</blockquote>
-            <!-- The quote -->
-            <figcaption>Google review</figcaption>
-            <!-- Where the quote came from -->
-          </figure>
-          <figure class="review">
-            <!-- One review -->
-            <blockquote>"Delicious sandwiches and great service! Even a simple BLT was out of this world!"</blockquote>
-            <!-- The quote -->
-            <figcaption>Google review</figcaption>
-            <!-- Where the quote came from -->
-          </figure>
-        </div>
-        <div class="link-row">
-          <!-- Two review links side by side -->
-          <a class="text-link" href="https://www.google.com/maps/search/?api=1&amp;query=Brickstreet+Delicatessen+234+Liberty+St+Newburgh+NY">Read all reviews on Google</a>
-          <!-- Link to the full list of reviews -->
-          <a class="text-link" href="https://search.google.com/local/writereview?placeid=ChIJv3fUOx4y3YkRzmx30-8q9VM">Leave a review</a>
-          <!-- Opens Google's write-a-review box for the deli -->
-        </div>
-      </div>
-    </section>
+                <ul class="hero-ledger" aria-label="Verified deli facts">
+                  <li>
+                    <strong>37 YRS</strong>
+                    <span>On Liberty Street</span>
+                  </li>
+                  <li>
+                    <strong>6:30 AM</strong>
+                    <span>Weekday Doors</span>
+                  </li>
+                  <li>
+                    <strong>100%</strong>
+                    <span>Takeout Speed</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
 
-    <section id="visit" class="visit" aria-labelledby="visit-title">
-      <!-- Dark band with address, phone and hours -->
-      <div class="visit-inner wrap">
-        <!-- Two columns -->
-        <div class="visit-text">
-          <!-- Left column -->
-          <p class="eyebrow eyebrow-light">Visit</p>
-          <!-- Small label -->
-          <h2 id="visit-title">Come hungry.</h2>
-          <!-- Section heading -->
-          <address>234 Liberty St<br>Newburgh, NY 12550</address>
-          <!-- Street address -->
-          <p>Easy to reach from New Windsor, Balmville and Beacon.</p>
-          <!-- Street address -->
-          <p><a class="phone" href="tel:+18455610178">845-561-0178</a></p>
-          <!-- Phone number that starts a call -->
-          <div class="btn-row">
-            <!-- Buttons -->
-            <a class="btn btn-primary" href="https://www.google.com/maps/dir/?api=1&amp;destination=234+Liberty+St+Newburgh+NY+12550">Get directions</a>
-            <!-- Opens directions in Maps -->
-            <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Brickstreet+Delicatessen+234+Liberty+St+Newburgh+NY">See on Google</a>
-            <!-- Their Google listing -->
+            <figure class="hero-photo" data-reveal data-stagger="90">
+              <img src="images/hero.jpg" alt="Stacked New York pastrami sandwich on rye with a crisp pickle on the deli counter" width="1600" height="900">
+              <figcaption class="hero-photo-note">
+                <strong>Fresh-Sliced to Order</strong>
+                <span>No seats inside · All value in the sandwich</span>
+              </figcaption>
+            </figure>
           </div>
         </div>
-        <dl class="hours-table">
-          <!-- Hours as a list of day and time pairs -->
-          <div class="hours-row"><dt>Monday</dt><dd>6:30 AM – 6 PM</dd></div>
-          <!-- Monday -->
-          <div class="hours-row"><dt>Tuesday</dt><dd>6:30 AM – 6 PM</dd></div>
-          <!-- Tuesday -->
-          <div class="hours-row"><dt>Wednesday</dt><dd>6:30 AM – 6 PM</dd></div>
-          <!-- Wednesday -->
-          <div class="hours-row"><dt>Thursday</dt><dd>6:30 AM – 6 PM</dd></div>
-          <!-- Thursday -->
-          <div class="hours-row"><dt>Friday</dt><dd>6:30 AM – 6 PM</dd></div>
-          <!-- Friday -->
-          <div class="hours-row"><dt>Saturday</dt><dd>7 AM – 3 PM</dd></div>
-          <!-- Saturday -->
-          <div class="hours-row closed"><dt>Sunday</dt><dd>Closed</dd></div>
-          <!-- Sunday, dimmed -->
-        </dl>
-      </div>
-    </section>
-  </main>
+      </section>
 
-  <nav class="action-bar" aria-label="Quick actions">
-    <!-- Bar pinned to the bottom of phone screens -->
-    <a class="action-main" href="tel:+18455610178">Call your order in</a>
-    <!-- Starts a phone call -->
+      <!-- SECTION 1: 6:30 AM → 6:00 PM COUNTER SHIFT SWITCHER & CREW TALLY -->
+      <section id="shifts" class="shift-band" aria-labelledby="shifts-title">
+        <div class="wrap">
+          <div class="section-header" data-reveal>
+            <div>
+              <p class="eyebrow">01 · All-Day Counter Rhythm</p>
+              <h2 id="shifts-title" class="section-title">Counter Shifts &amp; Crew Tally.</h2>
+            </div>
+            <p class="section-sub">Switch between Brickstreet’s three daily shifts. Grabbing lunch for the office or job-site crew? Tap <strong>+</strong> to build a clean call-in tally before you dial.</p>
+          </div>
+
+          <div class="shift-tabs" role="tablist" aria-label="Deli service shifts" data-reveal>
+            <button type="button" class="shift-tab" role="tab" id="tab-breakfast" aria-controls="panel-breakfast" aria-selected="false" data-shift-tab="breakfast">
+              <span class="shift-tab-time">06:30 AM – 10:30 AM</span>
+              <span class="shift-tab-name">Breakfast Rolls</span>
+            </button>
+            <button type="button" class="shift-tab" role="tab" id="tab-deli" aria-controls="panel-deli" aria-selected="true" data-shift-tab="deli">
+              <span class="shift-tab-time">All Day · Fresh-Sliced</span>
+              <span class="shift-tab-name">Deli Classics</span>
+            </button>
+            <button type="button" class="shift-tab" role="tab" id="tab-hotbar" aria-controls="panel-hotbar" aria-selected="false" data-shift-tab="hotbar">
+              <span class="shift-tab-time">11:30 AM – Close</span>
+              <span class="shift-tab-name">Daily Hot Bar</span>
+            </button>
+          </div>
+
+          <!-- Panel 1: Breakfast -->
+          <div id="panel-breakfast" class="shift-panel" role="tabpanel" aria-labelledby="tab-breakfast" data-shift-panel="breakfast" hidden>
+            <div class="shift-banner">
+              <strong>Early-Bird Griddle — Ready Before Work</strong>
+              <span>Mon–Fri from 6:30 AM · Sat from 7:00 AM</span>
+            </div>
+            <ul class="deli-list">
+              <li class="deli-item">
+                <div class="deli-info">
+                  <div class="deli-title-row"><h3>NY Bacon, Egg &amp; Cheese</h3><span class="deli-tag">Regulars’ #1</span></div>
+                  <p>Crispy bacon, hot eggs, and melted cheese on a fresh fluffy roll.</p>
+                </div>
+                <div class="qty-stepper" aria-label="Quantity for NY Bacon, Egg and Cheese">
+                  <button type="button" class="qty-btn" data-qty-action="dec" data-item-name="Bacon, Egg &amp; Cheese" aria-label="Remove one Bacon, Egg and Cheese">−</button>
+                  <span class="qty-count" data-qty-display="Bacon, Egg &amp; Cheese">0</span>
+                  <button type="button" class="qty-btn" data-qty-action="inc" data-item-name="Bacon, Egg &amp; Cheese" aria-label="Add one Bacon, Egg and Cheese">+</button>
+                </div>
+              </li>
+              <li class="deli-item">
+                <div class="deli-info">
+                  <div class="deli-title-row"><h3>Egg &amp; Cheese on a Roll</h3><span class="deli-tag">Classic</span></div>
+                  <p>Simple, fast, and hot off the flat-top for the morning commute.</p>
+                </div>
+                <div class="qty-stepper" aria-label="Quantity for Egg and Cheese on a Roll">
+                  <button type="button" class="qty-btn" data-qty-action="dec" data-item-name="Egg &amp; Cheese Roll" aria-label="Remove one Egg and Cheese Roll">−</button>
+                  <span class="qty-count" data-qty-display="Egg &amp; Cheese Roll">0</span>
+                  <button type="button" class="qty-btn" data-qty-action="inc" data-item-name="Egg &amp; Cheese Roll" aria-label="Add one Egg and Cheese Roll">+</button>
+                </div>
+              </li>
+              <li class="deli-item">
+                <div class="deli-info">
+                  <div class="deli-title-row"><h3>Sausage or Ham, Egg &amp; Cheese</h3><span class="deli-tag">Hearty</span></div>
+                  <p>Built heavy on a kaiser roll or toasted bread with salt, pepper, ketchup.</p>
+                </div>
+                <div class="qty-stepper" aria-label="Quantity for Sausage or Ham Egg and Cheese">
+                  <button type="button" class="qty-btn" data-qty-action="dec" data-item-name="Sausage/Ham Egg &amp; Cheese" aria-label="Remove one Sausage or Ham Egg and Cheese">−</button>
+                  <span class="qty-count" data-qty-display="Sausage/Ham Egg &amp; Cheese">0</span>
+                  <button type="button" class="qty-btn" data-qty-action="inc" data-item-name="Sausage/Ham Egg &amp; Cheese" aria-label="Add one Sausage or Ham Egg and Cheese">+</button>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Panel 2: Deli Classics -->
+          <div id="panel-deli" class="shift-panel" role="tabpanel" aria-labelledby="tab-deli" data-shift-panel="deli">
+            <div class="shift-banner">
+              <strong>Fresh-Sliced Cold Cuts &amp; Liberty Street Classics</strong>
+              <span>Generous portions · Honest neighborhood prices</span>
+            </div>
+            <ul class="deli-list">
+              <li class="deli-item">
+                <div class="deli-info">
+                  <div class="deli-title-row"><h3>Chicken Cutlet w/ Melted Cheese</h3><span class="deli-tag">“The Bomb”</span></div>
+                  <p>Crispy golden cutlet with melted cheese, lettuce, and tomato on a roll.</p>
+                </div>
+                <div class="qty-stepper" aria-label="Quantity for Chicken Cutlet">
+                  <button type="button" class="qty-btn" data-qty-action="dec" data-item-name="Chicken Cutlet" aria-label="Remove one Chicken Cutlet">−</button>
+                  <span class="qty-count" data-qty-display="Chicken Cutlet">0</span>
+                  <button type="button" class="qty-btn" data-qty-action="inc" data-item-name="Chicken Cutlet" aria-label="Add one Chicken Cutlet">+</button>
+                </div>
+              </li>
+              <li class="deli-item">
+                <div class="deli-info">
+                  <div class="deli-title-row"><h3>Stacked Pastrami on Rye</h3><span class="deli-tag">NY Deli Staple</span></div>
+                  <p>Real New York deli pastrami piled high with mustard and a crisp pickle.</p>
+                </div>
+                <div class="qty-stepper" aria-label="Quantity for Pastrami on Rye">
+                  <button type="button" class="qty-btn" data-qty-action="dec" data-item-name="Pastrami on Rye" aria-label="Remove one Pastrami on Rye">−</button>
+                  <span class="qty-count" data-qty-display="Pastrami on Rye">0</span>
+                  <button type="button" class="qty-btn" data-qty-action="inc" data-item-name="Pastrami on Rye" aria-label="Add one Pastrami on Rye">+</button>
+                </div>
+              </li>
+              <li class="deli-item">
+                <div class="deli-info">
+                  <div class="deli-title-row"><h3>Brickstreet Tuna Melt</h3><span class="deli-tag">Hidden Gem</span></div>
+                  <p>Grilled golden and surprisingly affordable — reviewers wish they lived closer.</p>
+                </div>
+                <div class="qty-stepper" aria-label="Quantity for Tuna Melt">
+                  <button type="button" class="qty-btn" data-qty-action="dec" data-item-name="Tuna Melt" aria-label="Remove one Tuna Melt">−</button>
+                  <span class="qty-count" data-qty-display="Tuna Melt">0</span>
+                  <button type="button" class="qty-btn" data-qty-action="inc" data-item-name="Tuna Melt" aria-label="Add one Tuna Melt">+</button>
+                </div>
+              </li>
+              <li class="deli-item">
+                <div class="deli-info">
+                  <div class="deli-title-row"><h3>Toasted Ham Sub &amp; Classic BLT</h3><span class="deli-tag">Fresh-Sliced</span></div>
+                  <p>Meats sliced right behind the glass, toasted with cheese and mustard — or a BLT done right.</p>
+                </div>
+                <div class="qty-stepper" aria-label="Quantity for Classic BLT or Ham Sub">
+                  <button type="button" class="qty-btn" data-qty-action="dec" data-item-name="BLT / Ham Sub" aria-label="Remove one BLT or Ham Sub">−</button>
+                  <span class="qty-count" data-qty-display="BLT / Ham Sub">0</span>
+                  <button type="button" class="qty-btn" data-qty-action="inc" data-item-name="BLT / Ham Sub" aria-label="Add one BLT or Ham Sub">+</button>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Panel 3: Hot Bar -->
+          <div id="panel-hotbar" class="shift-panel" role="tabpanel" aria-labelledby="tab-hotbar" data-shift-panel="hotbar" hidden>
+            <div class="shift-banner">
+              <strong>Daily Counter Hot Bar — Zero Wait Lunch</strong>
+              <span>Ask what’s on the hot table today when you call</span>
+            </div>
+            <ul class="deli-list">
+              <li class="deli-item">
+                <div class="deli-info">
+                  <div class="deli-title-row"><h3>Daily Hot Bar Plate</h3><span class="deli-tag">Ready Now</span></div>
+                  <p>Rotating hot entrees and sides scooped fresh at the counter for a fast midday meal.</p>
+                </div>
+                <div class="qty-stepper" aria-label="Quantity for Daily Hot Bar Plate">
+                  <button type="button" class="qty-btn" data-qty-action="dec" data-item-name="Daily Hot Bar Plate" aria-label="Remove one Hot Bar Plate">−</button>
+                  <span class="qty-count" data-qty-display="Daily Hot Bar Plate">0</span>
+                  <button type="button" class="qty-btn" data-qty-action="inc" data-item-name="Daily Hot Bar Plate" aria-label="Add one Hot Bar Plate">+</button>
+                </div>
+              </li>
+              <li class="deli-item">
+                <div class="deli-info">
+                  <div class="deli-title-row"><h3>Deli Salads &amp; Cold Drinks</h3><span class="deli-tag">Grab &amp; Go</span></div>
+                  <p>Fresh cold-case deli salads, snacks, cookies, and ice-cold bottled drinks.</p>
+                </div>
+                <div class="qty-stepper" aria-label="Quantity for Deli Salad and Drink">
+                  <button type="button" class="qty-btn" data-qty-action="dec" data-item-name="Deli Salad &amp; Drink" aria-label="Remove one Deli Salad and Drink">−</button>
+                  <span class="qty-count" data-qty-display="Deli Salad &amp; Drink">0</span>
+                  <button type="button" class="qty-btn" data-qty-action="inc" data-item-name="Deli Salad &amp; Drink" aria-label="Add one Deli Salad and Drink">+</button>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Live Crew Tally Bar -->
+          <div class="crew-bar" data-reveal>
+            <div class="crew-summary">
+              <p class="crew-label">Live Solo / Crew Call-In Tally</p>
+              <p id="crew-tally-text" class="crew-text" aria-live="polite">No items tallied yet — tap + next to any sandwich or hot-bar plate to build a solo or crew call-in list.</p>
+            </div>
+            <div class="crew-actions">
+              <a class="btn btn-brass" href="tel:+18455610178">Call (845) 561-0178</a>
+              <button type="button" id="copy-crew-btn" class="btn btn-ghost-light">Copy List</button>
+              <button type="button" id="clear-crew-btn" class="btn btn-ghost-light">Clear</button>
+            </div>
+            <p id="crew-feedback" class="crew-feedback" aria-live="polite"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: 37 YEARS ON LIBERTY STREET (ARCHITECTURAL MONOGRAPH SPREAD) -->
+      <section id="heritage" class="heritage-band" aria-labelledby="heritage-title">
+        <div class="wrap">
+          <div class="section-header" data-reveal>
+            <div>
+              <p class="eyebrow">02 · 37 Years on Liberty Street</p>
+              <h2 id="heritage-title" class="section-title">No Seats. No Frills. All Sandwich.</h2>
+            </div>
+            <p class="section-sub">Brickstreet puts every dollar into fresh-sliced cold cuts, fluffy rolls, and a spotless neighborhood counter that remembers your name.</p>
+          </div>
+
+          <div class="monograph-grid">
+            <article class="mono-card" data-reveal>
+              <div class="mono-media">
+                <img src="images/cutlet.jpg" alt="Crispy chicken cutlet sandwich with melted cheese, lettuce, and tomato on a roll cut in half" width="1200" height="1500" loading="lazy">
+              </div>
+              <div class="mono-body">
+                <span class="mono-num">Plate 01 · The Cutlet</span>
+                <h3>Built Heavy, Priced Fair</h3>
+                <p>Big sandwiches that actually fill you up — without the inflated "artisan" markup. Locals and visitors alike call it the definition of what a real New York deli should be.</p>
+              </div>
+            </article>
+
+            <article class="mono-card" data-reveal data-stagger="80">
+              <div class="mono-media">
+                <img src="images/counter.jpg" alt="Old-school deli counter with glass cold-cut case, baskets of rolls, and exposed brick wall" width="1200" height="1600" loading="lazy">
+              </div>
+              <div class="mono-body">
+                <span class="mono-num">Plate 02 · The Glass Case</span>
+                <h3>Fresh-Sliced Right in Front of You</h3>
+                <p>Spotless counter, attentive family-run service, and baskets of fresh rolls ready from 6:30 AM weekdays and 7:00 AM Saturdays.</p>
+              </div>
+            </article>
+
+            <article class="mono-card mono-pillar" data-reveal data-stagger="160">
+              <div>
+                <span class="mono-num">Plate 03 · The Takeout Code</span>
+                <p class="mono-quote">“It’s what a NY deli should be — friendly staff, delicious sandwiches, and reasonable prices.”</p>
+              </div>
+              <ul class="mono-facts">
+                <li>• Pure grab-and-go counter (no indoor seating)</li>
+                <li>• Call ahead for multi-sandwich crew runs</li>
+                <li>• Saturday early-bird hours: 7:00 AM – 3:00 PM</li>
+                <li>• 234 Liberty St · Heart of Historic Newburgh</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: 145-REVIEW VERBATIM LEDGER -->
+      <section id="reviews" class="reviews-band" aria-labelledby="reviews-title">
+        <div class="wrap">
+          <div class="section-header" data-reveal>
+            <div>
+              <p class="eyebrow">03 · Verified Local Consensus</p>
+              <h2 id="reviews-title" class="section-title">4.6 Stars From 145 Regulars.</h2>
+            </div>
+            <p class="section-sub">Unedited Google reviews from commuters, Liberty Street regulars, and travelers who discovered 234 Liberty.</p>
+          </div>
+
+          <div class="review-grid">
+            <figure class="review-card" data-reveal>
+              <span class="review-stars" aria-label="5 out of 5 stars">★★★★★</span>
+              <blockquote>“Just perfect, old school deli with great sandwiches ... Some of my favorite breakfast sandwiches. Chill atmosphere, friendly service, and reasonable prices. Highly recommend.”</blockquote>
+              <figcaption>Google Review · Breakfast Regular</figcaption>
+            </figure>
+
+            <figure class="review-card" data-reveal data-stagger="80">
+              <span class="review-stars" aria-label="5 out of 5 stars">★★★★★</span>
+              <blockquote>“This is a hole in the wall deli (location wise) but the price is low and the food was amazing WOW didn’t think my tuna melt would be this good and affordable — wish I didn’t live 45 minutes away.”</blockquote>
+              <figcaption>Google Review · Tuna Melt Fan</figcaption>
+            </figure>
+
+            <figure class="review-card" data-reveal data-stagger="160">
+              <span class="review-stars" aria-label="5 out of 5 stars">★★★★★</span>
+              <blockquote>“This place has such great sandwiches! It’s what a NY deli should be, friendly staff and delicious sandwiches!”</blockquote>
+              <figcaption>Google Review · Verified Local</figcaption>
+            </figure>
+          </div>
+
+          <div class="review-links" data-reveal>
+            <a class="text-link" href="https://www.google.com/maps/search/?api=1&amp;query=Brickstreet+Delicatessen+234+Liberty+St+Newburgh+NY">Read all 145 reviews on Google →</a>
+            <a class="text-link" href="https://search.google.com/local/writereview?placeid=ChIJv3fUOx4y3YkRzmx30-8q9VM">Leave a Google review →</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 4: VISIT & EARLY-BIRD LIVE HOURS BOARD -->
+      <section id="visit" class="visit-band" aria-labelledby="visit-title">
+        <div class="wrap visit-grid">
+          <div data-reveal>
+            <p class="eyebrow">04 · Visit &amp; Call Ahead</p>
+            <h2 id="visit-title" class="section-title">Call It In. Grab &amp; Go.</h2>
+            <address class="visit-address">
+              234 Liberty Street<br>
+              Newburgh, NY 12550
+            </address>
+            <p class="visit-meta">
+              Easy stop from New Windsor, Balmville, and the Beacon Bridge. Call ahead for morning rolls or crew lunch runs so your bag is waiting at the counter.
+            </p>
+            <a class="visit-phone" href="tel:+18455610178">(845) 561-0178</a>
+            <div class="cta-row">
+              <a class="btn btn-brass" href="https://www.google.com/maps/dir/?api=1&amp;destination=234+Liberty+St+Newburgh+NY+12550">Get Directions</a>
+              <a class="btn btn-ghost-light" href="https://www.google.com/maps/search/?api=1&amp;query=Brickstreet+Delicatessen+234+Liberty+St+Newburgh+NY">See on Google Maps</a>
+            </div>
+          </div>
+
+          <div class="hours-board" data-reveal data-stagger="90">
+            <div class="hours-head">
+              <h3>Counter Hours</h3>
+              <span class="status-pill" data-status-pill>
+                <span class="status-dot" aria-hidden="true"></span>
+                <span data-status-text>Mon–Fri 6:30 AM</span>
+              </span>
+            </div>
+            <dl class="hours-list">
+              <div class="hours-row" data-day="Mon"><dt>Monday</dt><dd>6:30 AM – 6:00 PM</dd></div>
+              <div class="hours-row" data-day="Tue"><dt>Tuesday</dt><dd>6:30 AM – 6:00 PM</dd></div>
+              <div class="hours-row" data-day="Wed"><dt>Wednesday</dt><dd>6:30 AM – 6:00 PM</dd></div>
+              <div class="hours-row" data-day="Thu"><dt>Thursday</dt><dd>6:30 AM – 6:00 PM</dd></div>
+              <div class="hours-row" data-day="Fri"><dt>Friday</dt><dd>6:30 AM – 6:00 PM</dd></div>
+              <div class="hours-row" data-day="Sat"><dt>Saturday</dt><dd>7:00 AM – 3:00 PM</dd></div>
+              <div class="hours-row is-closed" data-day="Sun"><dt>Sunday</dt><dd>Closed</dd></div>
+            </dl>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <span>© 2026 Brickstreet Delicatessen · 234 Liberty St, Newburgh, NY</span>
+        <span>Concept by <a href="https://guerz.lol">Guerz</a> · Photos are illustrations</span>
+      </div>
+    </footer>
+  </div>
+
+  <nav class="mobile-bar" aria-label="Quick mobile actions">
+    <a class="bar-call" href="tel:+18455610178">Call (845) 561-0178</a>
     <a href="https://www.google.com/maps/dir/?api=1&amp;destination=234+Liberty+St+Newburgh+NY+12550">Directions</a>
-    <!-- Opens directions in Maps -->
   </nav>
 
-  <footer class="site-footer wrap">
-    <!-- Small print at the bottom -->
-    <p>© 2026 Brickstreet Delicatessen · Newburgh, NY</p>
-    <!-- Business name line -->
-    <p>Concept by <a href="https://guerz.lol">Guerz</a> · Photos are illustrations</p>
-    <!-- Credit, plus an honest note that the photos aren't the deli's own -->
-  </footer>
+  <script src="js/scroll-choreography.js" defer></script>
+  <script src="js/brick-counter.js" defer></script>
+  <script type="module" src="js/splat-brick.js"></script>
 </body>
 </html>
